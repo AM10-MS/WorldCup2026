@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#06142e">
+  <title>World Cup 2026 Singapore TV Board</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar" aria-label="Display controls">
+      <a class="brand" href="#board" data-slide-link="board">
+        <span class="brand-mark">26</span>
+        <span>
+          <strong>World Cup SG Board</strong>
+          <small>Singapore Time, UTC+8</small>
+        </span>
+      </a>
+      <nav class="nav" aria-label="Board views">
+        <button class="nav-button active" data-slide-link="board">Board</button>
+        <button class="nav-button" data-slide-link="free">Free 28</button>
+        <button class="nav-button" data-slide-link="scoreboard">Scoreboard</button>
+        <button class="nav-button" data-slide-link="quiz">Quiz</button>
+        <button class="nav-button" data-slide-link="poster">All 104</button>
+      </nav>
+      <div class="tools">
+        <span id="clock" class="clock">--:-- SGT</span>
+        <button id="rotateToggle" class="tool-button" type="button">Pause</button>
+        <button id="fullscreenButton" class="tool-button" type="button">Fullscreen</button>
+      </div>
+    </header>
+
+    <main class="stage" aria-live="polite">
+      <section class="slide board-slide active" id="board" data-slide="board">
+        <div class="hero-panel">
+          <p class="eyebrow">FIFA World Cup 2026</p>
+          <h1>Singapore TV Board</h1>
+          <p class="lede">A living match board for your office screen: full schedule, free-to-air list, and the next fixtures in SGT.</p>
+          <div class="metric-row">
+            <div class="metric">
+              <span>104</span>
+              <small>Total matches</small>
+            </div>
+            <div class="metric hot">
+              <span>28</span>
+              <small>Free on Channel 5 + mewatch</small>
+            </div>
+            <div class="metric">
+              <span>SGT</span>
+              <small>UTC+8</small>
+            </div>
+          </div>
+          <div id="nextMatch" class="next-card"></div>
+        </div>
+        <div class="board-grid">
+          <article class="glass-card">
+            <div class="card-heading">
+              <span>Free-to-air highlights</span>
+              <strong>Channel 5 + mewatch</strong>
+            </div>
+            <div id="freeHighlights" class="highlight-list"></div>
+          </article>
+          <article class="glass-card compact">
+            <div class="card-heading">
+              <span>Upcoming fixtures</span>
+              <strong>All matches in SGT</strong>
+            </div>
+            <div id="upcomingMini" class="mini-list"></div>
+          </article>
+        </div>
+      </section>
+
+      <section class="slide free-slide" id="free" data-slide="free">
+        <div class="free-hero">
+          <p class="eyebrow">Free on Mediacorp</p>
+          <h2>Watch 28 World Cup matches</h2>
+          <p>Two matches from each group, plus both semi-finals, the third-place match, and the final. Times below are Singapore Time.</p>
+          <div class="free-badges">
+            <span>Channel 5</span>
+            <span>mewatch</span>
+            <span>Free-to-air</span>
+          </div>
+          <div class="reference-card reference-card-blank" aria-hidden="true"></div>
+        </div>
+        <div class="table-wrap">
+          <table class="free-table">
+            <thead>
+              <tr>
+                <th>Date</th>
+                <th>Time</th>
+                <th>Group</th>
+                <th>Match</th>
+              </tr>
+            </thead>
+            <tbody id="freeTable"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="slide scoreboard-slide" id="scoreboard" data-slide="scoreboard">
+        <div class="section-title live-title">
+          <p class="eyebrow">Real-time board</p>
+          <h2>Live match clock</h2>
+          <p>This board updates every second using the Singapore-time fixture schedule.</p>
+        </div>
+        <div class="scoreboard-layout">
+          <article id="liveScoreboard" class="scoreboard-card"></article>
+          <div id="scoreboardList" class="scoreboard-list"></div>
+        </div>
+      </section>
+
+      <section class="slide quiz-slide" id="quiz" data-slide="quiz">
+        <div class="quiz-hero">
+          <p class="eyebrow">World Cup quiz</p>
+          <h2>Half-time trivia</h2>
+          <p>Ten quick questions for the TV board. Tap an answer and the score updates instantly.</p>
+          <div class="quiz-score">
+            <span id="quizScore">0 / 10</span>
+            <small id="quizProgress">0 answered</small>
+          </div>
+          <button id="resetQuiz" class="tool-button quiz-reset" type="button">Reset quiz</button>
+        </div>
+        <div id="quizGrid" class="quiz-grid"></div>
+      </section>
+
+      <section class="slide poster-slide" id="poster" data-slide="poster">
+        <div class="poster-copy">
+          <p class="eyebrow">Full fixture poster</p>
+          <h2>All 104 matches in SGT</h2>
+          <p>The original print poster stays available as the master schedule. This view frames it for a TV screen.</p>
+          <a class="primary-link" href="./assets/world-cup-2026-sgt-poster.svg" target="_blank" rel="noreferrer">Open poster SVG</a>
+        </div>
+        <div class="poster-frame">
+          <img src="./assets/world-cup-2026-sgt-poster-preview.png" alt="Full World Cup 2026 Singapore-time match poster preview">
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <script src="./data/board-data.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
